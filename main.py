@@ -2,46 +2,46 @@ import csv
 import pathlib
 from datetime import datetime
 
-BASE_DIR = pathlib.Path(__file__).resolve().parent
-DIR_DATA = BASE_DIR / "data"
-DIR_DATA.mkdir(exist_ok=True)
+base_dir = pathlib.Path(__file__).resolve().parent
+dir_data = base_dir / "data"
+dir_data.mkdir(exist_ok=True)
 
-FILE_MENU      = DIR_DATA / "menu.csv"
-FILE_USER      = DIR_DATA / "user.csv"
-FILE_TRANSAKSI = DIR_DATA / "transaksi.csv"
-FILE_DETAIL    = DIR_DATA / "data_transaksi.csv"
+file_menu      = dir_data / "menu.csv"
+file_user      = dir_data / "user.csv"
+file_transaksi = dir_data / "transaksi.csv"
+file_detail    = dir_data / "data_transaksi.csv"
 
 
 def init_data():
-    if not FILE_USER.exists():
-        with open(FILE_USER, "w", newline="", encoding="utf-8") as f:
+    if not file_user.exists():
+        with open(file_user, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["Username", "Password", "Role"])
             w.writerow(["admin", "admin123", "Admin"])
             w.writerow(["pembeli", "12345", "User"])
 
-    if not FILE_MENU.exists():
-        with open(FILE_MENU, "w", newline="", encoding="utf-8") as f:
+    if not file_menu.exists():
+        with open(file_menu, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["ID", "Nama", "Kategori", "Harga", "Stok"])
             w.writerow(["1", "Nasi Goreng",    "Makanan", "15000", "20"])
             w.writerow(["2", "Mie Goreng",     "Makanan", "12000", "15"])
             w.writerow(["3", "Kentang Goreng", "Snack",   "18000", "10"])
 
-    if not FILE_TRANSAKSI.exists():
-        with open(FILE_TRANSAKSI, "w", newline="", encoding="utf-8") as f:
+    if not file_transaksi.exists():
+        with open(file_transaksi, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(["id_transaksi", "username", "total"])
 
-    if not FILE_DETAIL.exists():
-        with open(FILE_DETAIL, "w", newline="", encoding="utf-8") as f:
+    if not file_detail.exists():
+        with open(file_detail, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(["ID Transaksi", "ID Menu", "Jumlah", "Total Harga"])
 
 
 def baca_menu():
     menu = []
-    if not FILE_MENU.exists():
+    if not file_menu.exists():
         return menu
-    with open(FILE_MENU, "r", newline="", encoding="utf-8-sig") as f:
+    with open(file_menu, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         baris_pertama = True
         for row in reader:
@@ -54,7 +54,7 @@ def baca_menu():
 
 
 def simpan_menu(menu):
-    with open(FILE_MENU, "w", newline="", encoding="utf-8") as f:
+    with open(file_menu, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["ID", "Nama", "Kategori", "Harga", "Stok"])
         for row in menu:
@@ -63,9 +63,9 @@ def simpan_menu(menu):
 
 def baca_user():
     users = []
-    if not FILE_USER.exists():
+    if not file_user.exists():
         return users
-    with open(FILE_USER, "r", newline="", encoding="utf-8-sig") as f:
+    with open(file_user, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         baris_pertama = True
         for row in reader:
@@ -78,7 +78,7 @@ def baca_user():
 
 
 def simpan_user(users):
-    with open(FILE_USER, "w", newline="", encoding="utf-8") as f:
+    with open(file_user, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Username", "Password", "Role"])
         for row in users:
@@ -219,12 +219,12 @@ def update_stok():
 
 
 def riwayat_penjualan():
-    if not FILE_TRANSAKSI.exists():
+    if not file_transaksi.exists():
         print("Belum ada data transaksi.")
         return
 
     transaksi = []
-    with open(FILE_TRANSAKSI, "r", newline="", encoding="utf-8-sig") as f:
+    with open(file_transaksi, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         baris_pertama = True
         for row in reader:
@@ -321,8 +321,8 @@ def pesan_makanan(username="Guest"):
     simpan_menu(menu)
 
     id_transaksi = 1
-    if FILE_TRANSAKSI.exists():
-        with open(FILE_TRANSAKSI, "r", newline="", encoding="utf-8-sig") as f:
+    if file_transaksi.exists():
+        with open(file_transaksi, "r", newline="", encoding="utf-8-sig") as f:
             reader = csv.reader(f)
             baris_pertama = True
             for row in reader:
@@ -332,12 +332,12 @@ def pesan_makanan(username="Guest"):
                     if len(row) >= 1 and int(row[0]) >= id_transaksi:
                         id_transaksi = int(row[0]) + 1
 
-    with open(FILE_DETAIL, "a", newline="", encoding="utf-8") as f:
+    with open(file_detail, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         for p in pesanan:
             w.writerow([id_transaksi, p["id"], p["jumlah"], p["subtotal"]])
 
-    with open(FILE_TRANSAKSI, "a", newline="", encoding="utf-8") as f:
+    with open(file_transaksi, "a", newline="", encoding="utf-8") as f:
         csv.writer(f).writerow([id_transaksi, username, total_bayar])
 
     print(f"\nPesanan berhasil disimpan! ID Transaksi: #{id_transaksi}")
@@ -345,12 +345,12 @@ def pesan_makanan(username="Guest"):
 
 
 def hitung_total():
-    if not FILE_DETAIL.exists():
+    if not file_detail.exists():
         print("Belum ada data transaksi.")
         return
 
     data = []
-    with open(FILE_DETAIL, "r", newline="", encoding="utf-8-sig") as f:
+    with open(file_detail, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         baris_pertama = True
         for row in reader:
@@ -382,13 +382,13 @@ def hitung_total():
 
 
 def riwayat_transaksi(username):
-    if not FILE_DETAIL.exists():
+    if not file_detail.exists():
         print("Belum ada riwayat transaksi.")
         return
 
     id_milik_user = set()
-    if FILE_TRANSAKSI.exists():
-        with open(FILE_TRANSAKSI, "r", newline="", encoding="utf-8-sig") as f:
+    if file_transaksi.exists():
+        with open(file_transaksi, "r", newline="", encoding="utf-8-sig") as f:
             reader = csv.reader(f)
             next(reader, None)
             for row in reader:
@@ -396,7 +396,7 @@ def riwayat_transaksi(username):
                     id_milik_user.add(row[0])
 
     data = []
-    with open(FILE_DETAIL, "r", newline="", encoding="utf-8-sig") as f:
+    with open(file_detail, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         baris_pertama = True
         for row in reader:
@@ -494,6 +494,51 @@ def lupa_password():
     else:
         print("Username tidak ditemukan.")
 
+def Pembayaran(username=None):
+    if not file_transaksi.exists():
+        print("\nBelum ada data transaksi.")
+        return
+    transaksi_user = []
+    with open(file_transaksi, "r", newline="", encoding="utf-8-sig") as f:
+        reader = csv.reader(f)
+        next(reader, None)
+        for row in reader:
+            if len(row) >= 3 and (username is None or row[1] == username):
+                transaksi_user.append(row)
+    if not transaksi_user:
+        print("\nBelum ada pesanan untuk dibayar.")
+        return
+    transaksi_terakhir = transaksi_user[-1]
+    id_transaksi = transaksi_terakhir[0]
+    total = int(transaksi_terakhir[2])
+
+    print("\n===== PEMBAYARAN =====")
+    print(f"ID Transaksi    : #{id_transaksi}")
+    print(f"Total pembayaran: {format_rp(total)}")
+
+    print("\nPilih metode pembayaran:")
+    print("1. Cash")
+    print("2. Kembali")
+
+    while True:
+        metode = input("Masukkan pilihan (1/2): ").strip()
+
+        if metode == "1":
+            print("Anda memilih pembayaran dengan Cash.")
+
+            while True:
+                uang = minta_angka("Masukkan jumlah uang yang dibayarkan: Rp")
+                if uang >= total:
+                    print("\nPembayaran berhasil!")
+                    print(f"Uang kembalian: {format_rp(uang - total)}")
+                    return
+                else:
+                    print("Uang yang dibayarkan kurang. Silakan coba lagi.")
+        elif metode == "2":
+            return
+        else:
+            print("Pilihan tidak valid! Silakan coba lagi.")
+
 
 def menu_login_pembeli():
     while True:
@@ -531,9 +576,10 @@ def dashboard_user(username):
         print("3. Pesan Makanan")
         print("4. Hitung Total Pembayaran")
         print("5. Riwayat Transaksi")
-        print("6. Keluar")
+        print("6. Pembayaran")
+        print("7. Keluar")
 
-        pilihan = input("Pilih menu (1-6): ").strip()
+        pilihan = input("Pilih menu (1-7): ").strip()
 
         match pilihan:
             case "1": tampilkan_menu()
@@ -541,7 +587,8 @@ def dashboard_user(username):
             case "3": pesan_makanan(username)
             case "4": hitung_total()
             case "5": riwayat_transaksi(username)
-            case "6":
+            case "6": Pembayaran(username)
+            case "7":
                 print("Keluar dari dashboard pembeli.")
                 break
             case _:
@@ -601,7 +648,6 @@ def main():
                 break
             case _:
                 print("Pilihan tidak valid!")
-
-
+                
 if __name__ == "__main__":
     main()
