@@ -218,6 +218,12 @@ def update_stok():
         print("ID menu tidak ditemukan.")
 
 
+def ambil_total_transaksi(row):
+    if len(row) >= 4 and not row[2].strip().isdigit():
+        return int(row[3].strip())
+    return int(row[2].strip())
+
+
 def riwayat_penjualan():
     if not file_transaksi.exists():
         print("Belum ada data transaksi.")
@@ -244,7 +250,7 @@ def riwayat_penjualan():
     grand_total = 0
     nomor = 1
     for t in transaksi:
-        sub = int(t[2])
+        sub = ambil_total_transaksi(t)
         grand_total += sub
         print(f"{nomor:<4}{t[0]:<15}{t[1]:<20}{format_rp(sub):>12}")
         nomor += 1
@@ -329,7 +335,7 @@ def pesan_makanan(username="Guest"):
                 if baris_pertama:
                     baris_pertama = False
                 else:
-                    if len(row) >= 1 and int(row[0]) >= id_transaksi:
+                    if len(row) >= 1 and row[0].strip().isdigit() and int(row[0]) >= id_transaksi:
                         id_transaksi = int(row[0]) + 1
 
     with open(file_detail, "a", newline="", encoding="utf-8") as f:
@@ -510,7 +516,7 @@ def Pembayaran(username=None):
         return
     transaksi_terakhir = transaksi_user[-1]
     id_transaksi = transaksi_terakhir[0]
-    total = int(transaksi_terakhir[2])
+    total = ambil_total_transaksi(transaksi_terakhir)
 
     print("\n===== PEMBAYARAN =====")
     print(f"ID Transaksi    : #{id_transaksi}")
